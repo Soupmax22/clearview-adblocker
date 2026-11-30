@@ -1,4 +1,4 @@
-# Clearview Ad Blocker (MVP v1.0.0)
+# Clearview Ad Blocker (v1.0.1)
 
 ## Load it in Chrome
 1. Go to chrome://extensions and turn on Developer mode.
