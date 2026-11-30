@@ -25,17 +25,8 @@ and presses Skip when the button appears. It also hides overlay ads on the playe
 It works on youtube.com and on YouTube videos embedded in other sites. The selectors are in youtube.js
 and will need updating when YouTube changes its player.
 
-## Add EasyList and EasyPrivacy
-This needs Node 18 or newer. From this folder, run:
-
-    node tools/build-lists.mjs
-
-It downloads EasyList and EasyPrivacy from easylist.to (plus Peter Lowe's ad server list as an optional extra), converts them, and overwrites
-rules/ads.json, rules/trackers.json, cosmetic-generic.css and cosmetic-sites.json.
-Then reload the extension in chrome://extensions. Re-run it any time to update.
-To use files you already downloaded:
-
-    node tools/build-lists.mjs --ads easylist.txt --trackers easyprivacy.txt
+## EasyList Included
+In V1.0.1 We have made it a simple download and run system. No need to do anything past loading it in chrome.
 
 Hand-picked domains live in tools/seed-ads.txt and tools/seed-trackers.txt and are always
 included (they cover ad, analytics and device-maker trackers that EasyList doesn't).
@@ -43,21 +34,5 @@ included (they cover ad, analytics and device-maker trackers that EasyList doesn
 EasyList and EasyPrivacy are licensed under GPLv3+ / CC BY-SA 3.0. If you publish the
 extension with these rules in it, credit the lists and follow their licenses.
 
-## Known limits of the MVP
-- Run tools/build-lists.mjs to get the full EasyList and EasyPrivacy rules. Without it you only get the small starter set.
-- Cosmetic selectors are a starter list in cosmetic-rules.js. Add more there if you spot an ad that slips through.
 
-## Publishing to the Chrome Web Store
-1. Run `node tools/build-lists.mjs` to generate the rules and cosmetic files.
-2. Run `node tools/package.mjs`. It checks everything and creates `dist/clearview-1.0.0.zip`.
-3. In the developer dashboard (one-time US$5 registration fee), upload that zip.
-4. Fill in the listing using the files in the `store/` folder:
-   - `listing.md`: name, summary, description, category
-   - `permissions.md`: permission justifications and privacy answers
-   - `privacy-policy.html`: host this publicly and paste its address
-   - `screenshots/` and `promo-small-440x280.png`: store images
-5. Add your contact email to the privacy policy, and check the name (see `store/listing.md`).
-6. Submit for review. Reviews of extensions with broad site access can take longer.
-
-Licenses: see THIRD_PARTY_NOTICES.md. The tester-derived domains can be left out with
-`node tools/build-lists.mjs --no-d3host`.
+Licenses: see THIRD_PARTY_NOTICES.md.
